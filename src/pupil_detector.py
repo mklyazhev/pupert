@@ -25,7 +25,7 @@ class PupilsDetector:
         self.model = None
         self.model_path = str(
             model_save_path or (
-                utils.ROOT / 'artifacts' / 'pupils_detector_v2.dat'
+                utils.ROOT / 'artifacts' / 'pupils_detector.dat'
             )
         )
         self.cpu_count = multiprocessing.cpu_count()
@@ -160,7 +160,7 @@ class PupilsDetector:
 if __name__ == '__main__':
     pupils_detector = PupilsDetector(
         model_save_path=str(
-            utils.ROOT / 'artifacts' / 'pupils_detector_v2.dat'
+            utils.ROOT / 'artifacts' / 'pupils_detector.dat'
         ),
         tree_depth=3,
         nu=0.1,
