@@ -1,11 +1,13 @@
 import sys
 import numpy as np
 import cv2
+from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 
+ROOT = Path(__file__).resolve().parents[1]
 # model usage utils
 LEFT_EYE_POINTS = [0, 1, 2, 3, 4, 5]
 RIGHT_EYE_POINTS = [6, 7, 8, 9, 10, 11]
@@ -24,11 +26,8 @@ def shape_to_np(shape, dtype=int):
 
 def is_pupil_in_eye_box(pupil_coord, eye):
     px, py = pupil_coord
-    contains = False
-    ex1, ey1, ex2, ey2 = eye
-    if ex2 > px > ex1 and ey2 > py > ey1:
-        contains = True
-    return contains
+    x1, y1, x2, y2 = eye
+    return x1 <= px < x2 and y1 <= py < y2
 
 
 # model evaluation utils
