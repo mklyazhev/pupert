@@ -70,7 +70,7 @@ class Cam:
                 utils.draw_circle(image, pupil)
 
     def __detect_ert(self, image, show_eye_rect=False):
-        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+        rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 
         eyes = self.eye_detector.predict(image)
 
@@ -90,7 +90,7 @@ class Cam:
                 x1, y1, x2 - 1, y2 - 1
             )
 
-            x, y = self.pupil_detector.predict(gray, rect)
+            x, y = self.pupil_detector.predict(rgb, rect)
 
             utils.draw_circle(image, (x, y))
 
