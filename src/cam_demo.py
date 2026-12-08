@@ -16,7 +16,7 @@ class Cam:
         self.pupil_detector = PupilsDetector()
 
         self.pupil_detector.load(
-            str(utils.ROOT / 'artifacts' / 'pupils_detector_v2.dat')
+            str(utils.ROOT / 'artifacts' / 'pupils_detector.dat')
         )
 
         self.sota = PupilsDetectorSOTA(
