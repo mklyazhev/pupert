@@ -3,6 +3,8 @@
 Real-time pupil center detection using an Ensemble of 
 Regression Trees (ERT) without neural networks.
 
+![](artifacts/sf_cowgirl_demo.gif)
+
 ## Pipeline
 
 1. Face detection — HOG + SVM.
