@@ -10,14 +10,14 @@ class EyesDetector:
             str(utils.ROOT / 'artifacts' / 'eye_detector.dat')
         )
 
-    def detect_landmarks(self, image):
+    def detect_landmarks(self, image, return_rect=False):
         rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB) \
             if image.ndim == 3 else image
 
         rects = self.__face_detector(rgb, 1)
 
         if not rects:
-            return None
+            return (None, None) if return_rect else None
 
         rect = max(
             rects,
@@ -25,8 +25,9 @@ class EyesDetector:
         )
 
         landmarks = self.__landmarks_detector(rgb, rect)
+        landmarks = utils.shape_to_np(landmarks)
 
-        return utils.shape_to_np(landmarks)
+        return (landmarks, rect) if return_rect else landmarks
 
     def predict(self, image, landmarks=None):
         if landmarks is None:
